@@ -10,7 +10,7 @@ guizhan-lib-plugin = "2.5.0"
 placeholderapi = "2.11.6"
 byte-buddy = "1.14.6"
 adventure = "4.17.0"
-jspecify = "1.0.0"
+jspecify = "1.0.1"
 
 shadow = "9.6.1"
 run-paper = "3.1.0"
