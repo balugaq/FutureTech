@@ -6,7 +6,7 @@
 # 以下版本全部沿用原 pom.xml，均可解析（Paper 仓库 / JitPack / Maven Central / ExtendedClip）
 paper-api = "1.21.11-R0.1-SNAPSHOT"
 slimefun4 = "2025.1"
-guizhan-lib-plugin = "2.5.0"
+guizhan-lib-plugin = "3.1.0"
 placeholderapi = "2.11.6"
 byte-buddy = "1.14.6"
 adventure = "4.17.0"
