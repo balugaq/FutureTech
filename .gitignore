@@ -2,4 +2,11 @@
 /target/
 .idea/
 *.iml
-.workbuddy
+.workbuddy/
+# Added by mc-plugin-github-automation
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!lib/*.jar
+run/
+server/

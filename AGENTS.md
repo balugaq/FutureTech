@@ -7,12 +7,12 @@ FutureTech 是一个 Minecraft Paper 服务端的 **Slimefun 附属插件**（�
 
 ## 技术栈与构建
 
-- **Java 21** + Maven，编码 UTF-8
-- 构建产物：`mvn clean package`（默认 goal）→ `target/FutureTech v<version>.jar`（maven-shade-plugin 打 fat jar，`minimizeJar` 开启）
-- **代码格式化：Spotless + Palantir Java Format**（提交前跑 `mvn spotless:apply`）
+- **Java 21** + Gradle（Kotlin DSL，`build.gradle.kts` + `gradle/libs.versions.toml`），编码 UTF-8；`pom.xml` 已删除
+- 构建产物：`./gradlew clean build`（或本地 `gradle clean build`）→ `build/libs/FutureTech-<version>.jar`（shadowJar 打 fat jar 并 `minimize()`）
+- 版本号唯一来源为 `gradle.properties` 的 `version=`，`plugin.yml` 使用 `${version}` 占位符
 - 运行时依赖（plugin.yml）：`Slimefun`、`GuizhanLibPlugin`（均 provided scope，不打进 jar）
 - 可选依赖：PlaceholderAPI（运行时探测，占位符 `%FutureTech_SIRIROBOT%`）
-- 注意：pom 未声明依赖版本管理的 BOM，升级 Paper/Slimefun 版本时需同步确认 jspecify 等编译依赖
+- 注意：升级 Paper/Slimefun 版本需在 `gradle/libs.versions.toml` 同步修改，并确认 jspecify 等编译依赖
 
 ## 代码结构
 
@@ -47,6 +47,5 @@ net.bxx2004
 
 ## 验收
 
-- 改动后至少跑：`mvn clean package`（编译 + shade 通过即基本合格）
-- 动了 Java 源码：追加 `mvn spotless:check`（或 apply 后再 package）
+- 改动后至少跑：`gradle clean build`（或 `./gradlew clean build`，编译 + shadowJar 通过即基本合格）
 - 本仓库无测试套件；运行时验证需真实 Paper + Slimefun 环境，AI 环境下只做静态核对
