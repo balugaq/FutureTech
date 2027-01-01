@@ -8,7 +8,7 @@ paper-api = "1.21.11-R0.1-SNAPSHOT"
 slimefun4 = "2025.1"
 guizhan-lib-plugin = "2.5.0"
 placeholderapi = "2.11.6"
-byte-buddy = "1.14.6"
+byte-buddy = "1.18.17"
 adventure = "4.17.0"
 jspecify = "1.0.0"
 
