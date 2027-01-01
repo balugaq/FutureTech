@@ -89,8 +89,10 @@ jobs:
           curl -L -o server/plugins/Slimefun4.jar \
             "https://resources.guizhanss.com/api/v1/projects/Slimefun4/versions/master-271/download"
 
+          # 编译依赖是 GuizhanLibPlugin 3.1.0，运行时也必须用 3.1.x（build-64），
+          # 旧的 build-61 是 2.x，AttributeX 字段对不上会 NoSuchFieldError
           curl -L -o server/plugins/GuizhanLibPlugin.jar \
-            "https://resources.guizhanss.com/api/v1/projects/GuizhanLibPlugin/versions/build-61/download"
+            "https://resources.guizhanss.com/api/v1/projects/GuizhanLibPlugin/versions/build-64/download"
 
       - name: Run Paper server and load plugin
         id: run-server
